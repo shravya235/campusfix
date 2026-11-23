@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary brand colors -->
+    <color name="primaryColor">#1565C0</color>
+    <color name="primaryDarkColor">#0D47A1</color>
+    <color name="primaryLightColor">#42A5F5</color>
+
+    <!-- Accent / Secondary -->
+    <color name="secondaryColor">#FF6F00</color>
+    <color name="secondaryDarkColor">#E65100</color>
+
+    <!-- Text colors -->
+    <color name="textOnPrimary">#FFFFFF</color>
+    <color name="textOnSecondary">#FFFFFF</color>
+    <color name="textPrimary">#212121</color>
+    <color name="textSecondary">#757575</color>
+
+    <!-- Status colors -->
+    <color name="statusPending">#FFA000</color>
+    <color name="statusInProgress">#1976D2</color>
+    <color name="statusResolved">#388E3C</color>
+
+    <!-- General -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="backgroundLight">#FAFAFA</color>
+    <color name="divider">#BDBDBD</color>
+</resources>

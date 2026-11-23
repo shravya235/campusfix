@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Campus Fix</string>
+
+    <!-- General -->
+    <string name="welcome_message">Welcome to Campus Fix</string>
+    <string name="tagline">Report. Track. Resolve.</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Register</string>
+    <string name="btn_submit">Submit</string>
+    <string name="btn_logout">Logout</string>
+
+    <!-- Auth -->
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_name">Full Name</string>
+
+    <!-- Complaints -->
+    <string name="complaint_title">Title</string>
+    <string name="complaint_description">Description</string>
+    <string name="complaint_category">Category</string>
+    <string name="complaint_location">Location</string>
+    <string name="complaint_status_pending">Pending</string>
+    <string name="complaint_status_in_progress">In Progress</string>
+    <string name="complaint_status_resolved">Resolved</string>
+
+    <!-- Categories -->
+    <string name="category_furniture">Broken Classroom Furniture</string>
+    <string name="category_projector">Faulty Projector</string>
+    <string name="category_electrical">Electrical Problem</string>
+    <string name="category_water">Water Leakage</string>
+    <string name="category_washroom">Washroom Maintenance</string>
+    <string name="category_other">Other</string>
+</resources>
