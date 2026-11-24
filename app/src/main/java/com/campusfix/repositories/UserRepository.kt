@@ -1,19 +1,20 @@
 package com.campusfix.repositories
 
-import com.campusfix.utils.Constants
-import com.google.firebase.firestore.FirebaseFirestore
+import com.campusfix.models.User
+import com.campusfix.utils.MockDataStore
 
 /**
- * Repository handling Firestore operations for user profiles.
+ * Repository handling user profile operations.
  *
- * TODO: Implement user profile CRUD operations.
+ * Operates in mock mode and provides modular user access.
  */
 class UserRepository {
 
-    private val db: FirebaseFirestore = FirebaseFirestore.getInstance()
-    private val usersCollection = db.collection(Constants.COLLECTION_USERS)
+    fun getCurrentUser(): User = MockDataStore.currentUser
 
-    // TODO: Create user profile in Firestore after registration
-    // TODO: Get user profile by UID
-    // TODO: Update user profile
+    fun getUserById(uid: String): User? = MockDataStore.mockUsers.find { it.uid == uid }
+
+    fun updateUserProfile(user: User) {
+        MockDataStore.registerUser(user)
+    }
 }
