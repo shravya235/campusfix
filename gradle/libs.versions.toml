@@ -1,5 +1,6 @@
 [versions]
-agp = "9.5.2"
+agp = "8.6.0"
+kotlin = "2.0.21"
 coreKtx = "1.10.1"
 appcompat = "1.8.0"
 material = "1.14.0"
@@ -40,4 +41,5 @@ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-co
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }

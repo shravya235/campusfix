@@ -2,19 +2,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Internet permission for Firebase -->
+    <!-- Internet permission -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/campus_fix_logo"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/campus_fix_logo"
         android:supportsRtl="true"
-        android:theme="@style/Theme.CampusFix"
->
+        android:theme="@style/Theme.CampusFix">
 
         <!-- Main entry point -->
         <activity
@@ -26,6 +25,39 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Auth Module -->
+        <activity
+            android:name=".auth.LoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CampusFix.NoActionBar" />
+
+        <activity
+            android:name=".auth.RegisterActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CampusFix.NoActionBar" />
+
+        <!-- Student Module -->
+        <activity
+            android:name=".student.dashboard.StudentDashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CampusFix.NoActionBar" />
+
+        <activity
+            android:name=".student.complaints.SubmitComplaintActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CampusFix.NoActionBar" />
+
+        <activity
+            android:name=".student.history.ComplaintHistoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CampusFix.NoActionBar" />
+
+        <!-- Admin Module -->
+        <activity
+            android:name=".admin.dashboard.AdminDashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CampusFix.NoActionBar" />
 
     </application>
 

@@ -1,11 +1,9 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.google.services) apply false
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
 }
 
 // Only apply google-services plugin when google-services.json is present.
-// To set up Firebase, download google-services.json from the Firebase Console
-// and place it in the app/ directory.
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
 }
@@ -37,6 +35,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
     buildFeatures {
         viewBinding = true
     }
@@ -54,11 +55,11 @@ dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.fragment.ktx)
 
-    // Firebase (BoM manages versions)
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth.ktx)
-    implementation(libs.firebase.firestore.ktx)
-    implementation(libs.firebase.storage.ktx)
+    // Firebase (Prepared for future backend integration; disabled for current frontend dummy data mode)
+    // implementation(platform(libs.firebase.bom))
+    // implementation(libs.firebase.auth.ktx)
+    // implementation(libs.firebase.firestore.ktx)
+    // implementation(libs.firebase.storage.ktx)
 
     // Image loading
     implementation(libs.glide)

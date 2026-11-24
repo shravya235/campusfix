@@ -1,14 +1,16 @@
 package com.campusfix
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.campusfix.auth.LoginActivity
+import com.campusfix.auth.RegisterActivity
 import com.campusfix.databinding.ActivityMainBinding
 
 /**
  * Landing screen of Campus Fix.
  *
- * Displays the app branding and provides Login / Register entry points.
- * TODO: Navigate to LoginActivity / RegisterActivity on button click.
+ * Displays app branding and provides entry points to Login and Registration.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -24,11 +26,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupListeners() {
         binding.btnLogin.setOnClickListener {
-            // TODO: Navigate to LoginActivity
+            startActivity(Intent(this, LoginActivity::class.java))
         }
 
         binding.btnRegister.setOnClickListener {
-            // TODO: Navigate to RegisterActivity
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
     }
 }
