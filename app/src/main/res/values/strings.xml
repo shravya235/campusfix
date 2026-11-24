@@ -1,7 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Campus Fix</string>
 
-    <!-- General -->
+    <!-- General Navigation & Branding -->
     <string name="welcome_message">Welcome to Campus Fix</string>
     <string name="tagline">Report. Track. Resolve.</string>
     <string name="btn_login">Login</string>
@@ -10,24 +11,80 @@
     <string name="btn_logout">Logout</string>
 
     <!-- Auth -->
-    <string name="hint_email">Email</string>
+    <string name="title_login">Welcome Back</string>
+    <string name="subtitle_login">Sign in to report and track campus maintenance issues.</string>
+    <string name="title_register">Create Account</string>
+    <string name="subtitle_register">Join Campus Fix to submit and track maintenance requests.</string>
+    <string name="hint_email">Email Address</string>
     <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm Password</string>
     <string name="hint_name">Full Name</string>
+    <string name="hint_student_id">Student ID (e.g. NNM23CB053)</string>
+    <string name="label_select_role">Select Role</string>
+    <string name="role_student">Student</string>
+    <string name="role_admin">Administrator</string>
+    <string name="remember_me">Remember me</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="no_account">Don\'t have an account? Register</string>
+    <string name="already_have_account">Already have an account? Log In</string>
+    <string name="terms_conditions">I agree to the Terms &amp; Conditions</string>
+    <string name="student_registration_note">Student Registration Only</string>
 
     <!-- Complaints -->
-    <string name="complaint_title">Title</string>
-    <string name="complaint_description">Description</string>
+    <string name="complaint_title">Complaint Title</string>
+    <string name="complaint_description">Detailed Description</string>
     <string name="complaint_category">Category</string>
-    <string name="complaint_location">Location</string>
+    <string name="complaint_location">Campus Building / Location</string>
+    <string name="complaint_room">Room Number / Specific Spot</string>
     <string name="complaint_status_pending">Pending</string>
     <string name="complaint_status_in_progress">In Progress</string>
     <string name="complaint_status_resolved">Resolved</string>
 
     <!-- Categories -->
-    <string name="category_furniture">Broken Classroom Furniture</string>
-    <string name="category_projector">Faulty Projector</string>
-    <string name="category_electrical">Electrical Problem</string>
-    <string name="category_water">Water Leakage</string>
-    <string name="category_washroom">Washroom Maintenance</string>
-    <string name="category_other">Other</string>
+    <string name="category_furniture">Classroom Furniture</string>
+    <string name="category_projector">Projector &amp; Equipment</string>
+    <string name="category_electrical">Electrical</string>
+    <string name="category_water">Plumbing / Leakage</string>
+    <string name="category_washroom">Washroom</string>
+    <string name="category_other">Other Maintenance</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_welcome">Welcome back,</string>
+    <string name="dashboard_quick_overview">Quick Overview</string>
+    <string name="dashboard_total_complaints">Total Complaints</string>
+    <string name="dashboard_pending_complaints">Pending</string>
+    <string name="dashboard_resolved_complaints">Resolved</string>
+    <string name="dashboard_report_issue">Report an Issue</string>
+    <string name="dashboard_report_subtitle">Have a maintenance issue on campus? Submit a complaint with photos.</string>
+    <string name="dashboard_categories">Complaint Categories</string>
+    <string name="dashboard_recent_complaints">Recent Complaints</string>
+    <string name="dashboard_view_all">View All</string>
+
+    <!-- Submission Screen -->
+    <string name="title_submit_complaint">Submit Complaint</string>
+    <string name="subtitle_submit_complaint">Provide issue details and location to alert maintenance.</string>
+    <string name="upload_image">Upload Image</string>
+    <string name="remove_image">Remove Image</string>
+    <string name="replace_image">Change Image</string>
+    <string name="attach_photo">Attach Photo (Optional)</string>
+
+    <!-- History Screen -->
+    <string name="title_my_complaints">My Complaints</string>
+    <string name="hint_search_complaints">Search complaints by title or ID…</string>
+    <string name="filter_all">All</string>
+    <string name="no_complaints_found">No complaints found</string>
+    <string name="no_complaints_subtext">Try adjusting your search or status filter.</string>
+
+    <!-- Navigation Bar -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">My Complaints</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Dialogs & Prompts -->
+    <string name="confirm_submission_title">Confirm Complaint Submission</string>
+    <string name="confirm_submission_msg">Are you sure you want to submit this complaint?</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="success_submitted">Complaint submitted successfully!</string>
+    <string name="view_details">View Details</string>
 </resources>
