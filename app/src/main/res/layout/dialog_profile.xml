@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Profile Avatar Icon -->
+    <ImageView
+        android:id="@+id/ivProfileAvatar"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="@drawable/bg_category_icon_circle"
+        android:contentDescription="@string/nav_profile"
+        android:padding="16dp"
+        android:src="@drawable/ic_profile"
+        app:tint="@color/primaryColor" />
+
+    <!-- Name -->
+    <TextView
+        android:id="@+id/tvProfileName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/textPrimary"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        tools:text="Alex Smith" />
+
+    <!-- Role Badge -->
+    <TextView
+        android:id="@+id/tvProfileRole"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_status_in_progress"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:text="@string/role_student"
+        android:textColor="@color/primaryColor"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Email -->
+    <TextView
+        android:id="@+id/tvProfileEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/textSecondary"
+        android:textSize="14sp"
+        tools:text="alex.smith@campus.edu" />
+
+    <!-- Student ID -->
+    <TextView
+        android:id="@+id/tvProfileStudentId"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/textMuted"
+        android:textSize="13sp"
+        tools:text="Student ID: STU-1001" />
+
+    <!-- Logout / Close Actions -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnLogoutProfile"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="24dp"
+        android:text="@string/btn_logout"
+        android:textColor="@color/errorRed"
+        app:cornerRadius="10dp"
+        app:icon="@drawable/ic_delete"
+        app:iconTint="@color/errorRed"
+        app:strokeColor="@color/errorRed" />
+
+</LinearLayout>
