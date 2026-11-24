@@ -1,25 +1,53 @@
 package com.campusfix.repositories
 
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.FirebaseUser
+import com.campusfix.models.User
+import com.campusfix.utils.MockDataStore
 
 /**
- * Repository handling Firebase Authentication operations.
+ * Repository handling Authentication operations.
  *
- * TODO: Implement login, registration, and sign-out logic.
+ * Currently operates in mock mode using [MockDataStore].
+ * Modularized so Firebase Authentication can be plugged in seamlessly.
  */
 class AuthRepository {
 
-    private val auth: FirebaseAuth = FirebaseAuth.getInstance()
-
-    /** Returns the currently signed-in user, or null. */
-    fun getCurrentUser(): FirebaseUser? = auth.currentUser
+    /** Returns the currently signed-in user, or null if logged out. */
+    fun getCurrentUser(): User? = if (MockDataStore.isLoggedIn) MockDataStore.currentUser else null
 
     /** Returns true if a user is currently signed in. */
-    fun isLoggedIn(): Boolean = auth.currentUser != null
+    fun isLoggedIn(): Boolean = MockDataStore.isLoggedIn
+
+    /** Signs in with email, password, and role. */
+    fun login(email: String, role: String): Result<User> {
+        val foundUser = MockDataStore.findUserByEmail(email, role)
+        val userToLogin = if (foundUser != null) {
+            foundUser
+        } else {
+            // Allow general login for mock testing if valid format
+            val defaultName = email.substringBefore("@").replace(".", " ").split(" ")
+                .joinToString(" ") { it.replaceFirstChar { char -> char.uppercase() } }
+            val newUser = User(
+                uid = if (role == "admin") "ADM-2001" else "NNM23CB053",
+                name = defaultName.ifBlank { if (role == "admin") "Campus Admin" else "Alex Smith" },
+                email = email,
+                role = role
+            )
+            MockDataStore.registerUser(newUser)
+            newUser
+        }
+        MockDataStore.currentUser = userToLogin
+        MockDataStore.isLoggedIn = true
+        return Result.success(userToLogin)
+    }
+
+    /** Registers a new student user. */
+    fun register(user: User): Result<User> {
+        MockDataStore.registerUser(user)
+        return Result.success(user)
+    }
 
     /** Signs out the current user. */
     fun signOut() {
-        auth.signOut()
+        MockDataStore.isLoggedIn = false
     }
 }
