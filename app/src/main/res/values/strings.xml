@@ -23,7 +23,7 @@
     <string name="label_select_role">Select Role</string>
     <string name="role_student">Student</string>
     <string name="role_admin">Administrator</string>
-    <string name="remember_me">Remember me</string>
+    <string name="remember_me">Remember email</string>
     <string name="forgot_password">Forgot Password?</string>
     <string name="no_account">Don\'t have an account? Register</string>
     <string name="already_have_account">Already have an account? Log In</string>
@@ -87,4 +87,40 @@
     <string name="btn_cancel">Cancel</string>
     <string name="success_submitted">Complaint submitted successfully!</string>
     <string name="view_details">View Details</string>
+    <string name="admin_dashboard_title">Admin Dashboard</string>
+    <string name="manage_complaints">Manage Complaints</string>
+    <string name="complaint_status_label">Status</string>
+    <string name="all_statuses">All statuses</string>
+    <string name="all_categories">All categories</string>
+    <string name="count_unavailable">—</string>
+    <string name="refresh">Refresh</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="page_number">Page %1$d</string>
+    <string name="submitted_on">Submitted %1$s</string>
+    <string name="last_updated">Last updated %1$s</string>
+    <string name="tracking_title">Complaint details</string>
+    <string name="status_history">Status history</string>
+    <string name="status_event">%1$s • %2$s</string>
+    <string name="no_status_history">No status history recorded.</string>
+    <string name="advance_status">Move to %1$s</string>
+    <string name="confirm_status_title">Update complaint status?</string>
+    <string name="confirm_status_message">Move this complaint to %1$s and notify the student.</string>
+    <string name="photo_load_error">Could not load the attached photo. Tap Refresh to retry.</string>
+    <string name="close_detail">Close</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="loading_complaints">Loading complaints…</string>
+    <string name="no_notifications">No notifications yet.</string>
+    <string name="status_update">Complaint status update</string>
+    <string name="unread_status_update">Unread complaint status update</string>
+    <string name="notification_timestamp">%1$s, %2$s</string>
+    <string name="profile_student_id">Student ID: %1$s</string>
+    <plurals name="unread_notifications">
+        <item quantity="one">%d unread notification</item>
+        <item quantity="other">%d unread notifications</item>
+    </plurals>
+    <plurals name="notification_button">
+        <item quantity="one">Notifications, %d unread</item>
+        <item quantity="other">Notifications, %d unread</item>
+    </plurals>
 </resources>

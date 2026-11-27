@@ -9,13 +9,19 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.campusfix.network.ComplaintRequest
+import com.campusfix.repositories.ComplaintRepository
+import com.campusfix.services.ImageService
+import com.campusfix.utils.apiRequest
+import com.campusfix.utils.applyScreenInsets
+import com.campusfix.utils.requireSession
+import kotlinx.coroutines.launch
+import com.bumptech.glide.Glide
 import com.campusfix.R
 import com.campusfix.databinding.ActivitySubmitComplaintBinding
-import com.campusfix.models.Complaint
 import com.campusfix.student.history.ComplaintHistoryActivity
 import com.campusfix.utils.Constants
-import com.campusfix.utils.MockDataStore
-import kotlin.random.Random
 
 /**
  * Screen for students to submit a new complaint.
@@ -36,8 +42,10 @@ class SubmitComplaintActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireSession(Constants.ROLE_STUDENT)) return
         binding = ActivitySubmitComplaintBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyScreenInsets()
 
         setupToolbar()
         setupDropdowns()
@@ -104,7 +112,7 @@ class SubmitComplaintActivity : AppCompatActivity() {
     }
 
     private fun displayImagePreview(uri: Uri) {
-        binding.ivSelectedImage.setImageURI(uri)
+        Glide.with(this).load(uri).into(binding.ivSelectedImage)
         binding.cvImagePreview.visibility = View.VISIBLE
         binding.btnUploadImage.visibility = View.GONE
     }
@@ -133,7 +141,7 @@ class SubmitComplaintActivity : AppCompatActivity() {
             binding.tilTitle.error = null
         }
 
-        if (category.isEmpty()) {
+        if (category !in Constants.CATEGORIES) {
             binding.tilCategory.error = "Please select a category"
             isValid = false
         } else {
@@ -182,35 +190,23 @@ class SubmitComplaintActivity : AppCompatActivity() {
         val roomNumber = binding.etRoomNumber.text?.toString()?.trim() ?: ""
         val description = binding.etDescription.text?.toString()?.trim() ?: ""
 
-        val randomIdSuffix = Random.nextInt(1000, 9999)
-        val newComplaintId = "CMP-$randomIdSuffix"
+        val imageUri = selectedImageUri
+        binding.btnSubmitComplaint.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                apiRequest {
+                    val photo = imageUri?.let { ImageService.prepareUpload(this@SubmitComplaintActivity, it) }
+                    ComplaintRepository().submit(
+                        ComplaintRequest(title, description, category, "$building — Room $roomNumber", photo)
+                    )
+                } ?: return@launch
 
-        val user = MockDataStore.currentUser
-
-        val newComplaint = Complaint(
-            complaintId = newComplaintId,
-            studentId = user.uid,
-            studentName = user.name,
-            title = title,
-            description = description,
-            category = category,
-            imageUrl = selectedImageUri?.toString() ?: "",
-            status = Complaint.STATUS_PENDING,
-            location = "$building — Room $roomNumber",
-            createdAt = System.currentTimeMillis(),
-            updatedAt = System.currentTimeMillis()
-        )
-
-        MockDataStore.addComplaint(newComplaint)
-
-        Toast.makeText(
-            this,
-            R.string.success_submitted,
-            Toast.LENGTH_LONG
-        ).show()
-
-        val intent = Intent(this, ComplaintHistoryActivity::class.java)
-        startActivity(intent)
-        finish()
+                Toast.makeText(this@SubmitComplaintActivity, R.string.success_submitted, Toast.LENGTH_LONG).show()
+                startActivity(Intent(this@SubmitComplaintActivity, ComplaintHistoryActivity::class.java))
+                finish()
+            } finally {
+                binding.btnSubmitComplaint.isEnabled = true
+            }
+        }
     }
 }

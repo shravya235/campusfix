@@ -1,11 +1,24 @@
+import java.net.URI
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
 
-// Only apply google-services plugin when google-services.json is present.
-if (file("google-services.json").exists()) {
-    apply(plugin = "com.google.gms.google-services")
+val configuredApiUrl = providers.gradleProperty("campusFixApiUrl").orNull
+val debugApiUrl = configuredApiUrl ?: "http://10.0.2.2:5000/"
+val releaseApiUrl = providers.gradleProperty("campusFixReleaseApiUrl").orNull
+    ?: configuredApiUrl?.takeIf { it.startsWith("https://") }
+    ?: "https://campusfix.invalid/"
+
+fun apiUrlLiteral(value: String, allowHttp: Boolean): String {
+    val uri = URI(value)
+    require(uri.host != null && uri.rawUserInfo == null && uri.rawQuery == null && uri.rawFragment == null &&
+        (uri.scheme == "https" || (allowHttp && uri.scheme == "http")) &&
+        (uri.rawPath.isEmpty() || uri.rawPath == "/")) {
+        "Campus Fix API URL must be an HTTP(S) origin. Release builds require HTTPS."
+    }
+    return "\"" + value.trimEnd('/') + "/\""
 }
 
 android {
@@ -23,7 +36,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "API_BASE_URL", apiUrlLiteral(debugApiUrl, allowHttp = true))
+        }
         release {
+            buildConfigField("String", "API_BASE_URL", apiUrlLiteral(releaseApiUrl, allowHttp = false))
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -40,6 +57,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -55,11 +73,9 @@ dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.fragment.ktx)
 
-    // Firebase (Prepared for future backend integration; disabled for current frontend dummy data mode)
-    // implementation(platform(libs.firebase.bom))
-    // implementation(libs.firebase.auth.ktx)
-    // implementation(libs.firebase.firestore.ktx)
-    // implementation(libs.firebase.storage.ktx)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.gson)
+    implementation(libs.okhttp)
 
     // Image loading
     implementation(libs.glide)

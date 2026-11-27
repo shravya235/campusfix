@@ -76,12 +76,24 @@
                 android:layout_height="40dp"
                 android:layout_marginEnd="8dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/dashboard_welcome"
+                android:contentDescription="@string/notifications_title"
                 android:src="@drawable/ic_notifications"
                 app:layout_constraintBottom_toBottomOf="@id/tvAppBrand"
                 app:layout_constraintEnd_toStartOf="@id/btnProfile"
                 app:layout_constraintTop_toTopOf="@id/tvAppBrand"
                 app:tint="@color/white" />
+
+            <View
+                android:id="@+id/notificationDot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_unread_notification"
+                android:importantForAccessibility="no"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="@id/btnNotification"
+                app:layout_constraintTop_toTopOf="@id/btnNotification" />
 
             <!-- Student Welcome Message -->
             <TextView
@@ -629,6 +641,29 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/tvRecentTitle" />
 
+            <TextView
+                android:id="@+id/dashboardMessage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:accessibilityLiveRegion="polite"
+                android:paddingVertical="8dp"
+                android:textColor="@color/textSecondary"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvRecentTitle" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/retryDashboard"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/refresh"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="@id/dashboardMessage"
+                app:layout_constraintTop_toBottomOf="@id/dashboardMessage" />
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvRecentComplaints"
                 android:layout_width="match_parent"
@@ -637,7 +672,7 @@
                 android:layout_marginBottom="24dp"
                 android:nestedScrollingEnabled="false"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvRecentTitle" />
+                app:layout_constraintTop_toBottomOf="@id/retryDashboard" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

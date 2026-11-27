@@ -6,9 +6,12 @@ import android.util.Patterns
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.campusfix.databinding.ActivityRegisterBinding
-import com.campusfix.models.User
+import androidx.lifecycle.lifecycleScope
+import com.campusfix.repositories.AuthRepository
+import com.campusfix.utils.apiRequest
+import com.campusfix.utils.applyScreenInsets
+import kotlinx.coroutines.launch
 import com.campusfix.student.dashboard.StudentDashboardActivity
-import com.campusfix.utils.Constants
 
 /**
  * Student Registration screen.
@@ -21,6 +24,7 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyScreenInsets()
 
         setupListeners()
     }
@@ -43,8 +47,8 @@ class RegisterActivity : AppCompatActivity() {
         val fullName = binding.etFullName.text?.toString()?.trim() ?: ""
         val email = binding.etEmail.text?.toString()?.trim() ?: ""
         val studentId = binding.etStudentId.text?.toString()?.trim() ?: ""
-        val password = binding.etPassword.text?.toString()?.trim() ?: ""
-        val confirmPassword = binding.etConfirmPassword.text?.toString()?.trim() ?: ""
+        val password = binding.etPassword.text?.toString().orEmpty()
+        val confirmPassword = binding.etConfirmPassword.text?.toString().orEmpty()
 
         if (fullName.isEmpty()) {
             binding.tilFullName.error = "Full Name is required"
@@ -82,8 +86,8 @@ class RegisterActivity : AppCompatActivity() {
         if (password.isEmpty()) {
             binding.tilPassword.error = "Password is required"
             isValid = false
-        } else if (password.length < 6) {
-            binding.tilPassword.error = "Password must be at least 6 characters"
+        } else if (password.length < 8 || password.toByteArray().size > 72) {
+            binding.tilPassword.error = "Use at least 8 characters and at most 72 bytes"
             isValid = false
         } else {
             binding.tilPassword.error = null
@@ -112,27 +116,23 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun performRegistration() {
-        val fullName = binding.etFullName.text?.toString()?.trim() ?: ""
-        val email = binding.etEmail.text?.toString()?.trim() ?: ""
-        val studentId = binding.etStudentId.text?.toString()?.trim() ?: ""
-
-        val newUser = User(
-            uid = studentId,
-            name = fullName,
-            email = email,
-            role = Constants.ROLE_STUDENT
-        )
-        com.campusfix.repositories.AuthRepository().register(newUser)
-
-        Toast.makeText(
-            this,
-            "Account created successfully! Welcome, $fullName",
-            Toast.LENGTH_SHORT
-        ).show()
-
-        val intent = Intent(this, StudentDashboardActivity::class.java)
-        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        startActivity(intent)
-        finish()
+        val fullName = binding.etFullName.text?.toString()?.trim().orEmpty()
+        val email = binding.etEmail.text?.toString()?.trim().orEmpty()
+        val studentId = binding.etStudentId.text?.toString()?.trim().orEmpty()
+        val password = binding.etPassword.text?.toString().orEmpty()
+        binding.btnRegister.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                apiRequest(signedIn = false) {
+                    AuthRepository().register(fullName, email, studentId, password)
+                } ?: return@launch
+                startActivity(Intent(this@RegisterActivity, StudentDashboardActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                })
+                finish()
+            } finally {
+                binding.btnRegister.isEnabled = true
+            }
+        }
     }
 }

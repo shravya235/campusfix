@@ -1,48 +1,25 @@
 package com.campusfix.repositories
 
-import com.campusfix.models.Complaint
-import com.campusfix.utils.MockDataStore
+import com.campusfix.network.CampusNetwork
+import com.campusfix.network.ComplaintRequest
+import com.campusfix.network.StatusRequest
 
-/**
- * Repository handling operations for complaints.
- *
- * Operates in in-memory mock mode. Architecture is decoupled so Firestore
- * operations can replace or back these methods when connected to backend.
- */
-class ComplaintRepository {
+class ComplaintRepository(admin: Boolean = false) {
+    private val scope = if (admin) "admin" else "student"
+    private val api get() = CampusNetwork.api
 
-    fun getAllComplaints(): List<Complaint> = MockDataStore.getAllComplaints()
+    suspend fun dashboard() = api.dashboard(scope)
 
-    fun getRecentComplaints(limit: Int = 3): List<Complaint> = MockDataStore.getRecentComplaints(limit)
+    suspend fun list(page: Int, query: String? = null, status: String? = null, category: String? = null) =
+        api.complaints(scope, page, query, status, category)
 
-    fun getComplaintById(id: String): Complaint? = MockDataStore.getComplaintById(id)
+    suspend fun detail(id: String) = api.complaint(scope, id)
 
-    fun addComplaint(complaint: Complaint) {
-        MockDataStore.addComplaint(complaint)
-    }
+    suspend fun image(id: String): ByteArray = api.image(scope, id).use { it.bytes() }
 
-    fun updateComplaintStatus(complaintId: String, newStatus: String): Boolean {
-        return MockDataStore.updateComplaintStatus(complaintId, newStatus)
-    }
+    suspend fun submit(request: ComplaintRequest) = api.submit(request)
 
-    fun simulateNextStatus(complaintId: String): Complaint? {
-        return MockDataStore.simulateNextStatus(complaintId)
-    }
+    suspend fun categories() = api.categories()
 
-    fun searchAndFilterComplaints(
-        query: String,
-        statusFilter: String = "All",
-        categoryFilter: String = "All"
-    ): List<Complaint> {
-        return MockDataStore.searchAndFilterComplaints(query, statusFilter, categoryFilter)
-    }
-
-    fun getStats(): Map<String, Int> {
-        return mapOf(
-            "total" to MockDataStore.getTotalCount(),
-            "pending" to MockDataStore.getPendingCount(),
-            "inProgress" to MockDataStore.getInProgressCount(),
-            "resolved" to MockDataStore.getResolvedCount()
-        )
-    }
+    suspend fun updateStatus(id: String, status: String) = api.changeStatus(id, StatusRequest(status))
 }

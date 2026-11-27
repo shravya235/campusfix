@@ -1,151 +1,96 @@
 package com.campusfix.student.history
 
-import android.net.Uri
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
-import android.view.View
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.cardview.widget.CardView
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.campusfix.R
 import com.campusfix.adapters.ComplaintAdapter
+import com.campusfix.admin.tracking.TrackComplaintActivity
 import com.campusfix.databinding.ActivityComplaintHistoryBinding
 import com.campusfix.models.Complaint
-import com.campusfix.utils.MockDataStore
+import com.campusfix.repositories.ComplaintRepository
+import com.campusfix.utils.Constants
+import com.campusfix.utils.apiRequest
+import com.campusfix.utils.applyScreenInsets
+import com.campusfix.utils.requireSession
+import com.campusfix.utils.update
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
-/**
- * Displays the history of complaints submitted by the student with search and filter capabilities.
- */
+/** Displays the history of complaints submitted by the signed-in student. */
 class ComplaintHistoryActivity : AppCompatActivity() {
-
     private lateinit var binding: ActivityComplaintHistoryBinding
     private lateinit var adapter: ComplaintAdapter
-    private var selectedStatusFilter: String = "All"
+    private val repository = ComplaintRepository()
+    private var loadJob: Job? = null
+    private var page = 1
+    private var hasNext = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!requireSession(Constants.ROLE_STUDENT)) return
         binding = ActivityComplaintHistoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyScreenInsets()
+        binding.toolbar.setNavigationOnClickListener { finish() }
 
-        setupToolbar()
-        setupRecyclerView()
-        setupSearchAndFilter()
+        adapter = ComplaintAdapter(mutableListOf()) { complaint ->
+            startActivity(TrackComplaintActivity.createIntent(this, complaint.complaintId))
+        }
+        binding.rvComplaints.layoutManager = LinearLayoutManager(this)
+        binding.rvComplaints.adapter = adapter
+        binding.etSearch.doAfterTextChanged { loadPage(1, debounce = true) }
+        binding.chipGroupStatus.setOnCheckedStateChangeListener { _, _ -> loadPage(1) }
+        binding.pager.apply {
+            refreshPage.setOnClickListener { loadPage(1) }
+            previousPage.setOnClickListener { loadPage(page - 1) }
+            nextPage.setOnClickListener { loadPage(page + 1) }
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        filterComplaints()
+        if (::binding.isInitialized) loadPage(page)
     }
 
-    private fun setupToolbar() {
-        binding.toolbar.setNavigationOnClickListener {
-            finish()
-        }
-    }
+    private fun loadPage(requestedPage: Int, debounce: Boolean = false) {
+        loadJob?.cancel()
+        loadJob = lifecycleScope.launch {
+            binding.pager.update(page, hasNext, loading = true)
+            binding.networkProgress.isVisible = true
+            binding.networkError.isVisible = false
+            binding.layoutEmptyState.isVisible = false
+            binding.rvComplaints.isVisible = false
+            if (debounce) delay(250)
 
-    private fun setupRecyclerView() {
-        adapter = ComplaintAdapter(mutableListOf()) { complaint ->
-            showComplaintDetailDialog(complaint)
-        }
-        binding.rvComplaints.layoutManager = LinearLayoutManager(this)
-        binding.rvComplaints.adapter = adapter
-    }
-
-    private fun setupSearchAndFilter() {
-        // Search text watcher
-        binding.etSearch.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                filterComplaints()
+            val status = when (binding.chipGroupStatus.checkedChipId) {
+                R.id.chipPending -> Complaint.STATUS_PENDING
+                R.id.chipInProgress -> Complaint.STATUS_IN_PROGRESS
+                R.id.chipResolved -> Complaint.STATUS_RESOLVED
+                else -> null
             }
-
-            override fun afterTextChanged(s: Editable?) {}
-        })
-
-        // Filter chips listeners
-        binding.chipAll.setOnClickListener {
-            selectedStatusFilter = "All"
-            filterComplaints()
-        }
-
-        binding.chipPending.setOnClickListener {
-            selectedStatusFilter = Complaint.STATUS_PENDING
-            filterComplaints()
-        }
-
-        binding.chipInProgress.setOnClickListener {
-            selectedStatusFilter = Complaint.STATUS_IN_PROGRESS
-            filterComplaints()
-        }
-
-        binding.chipResolved.setOnClickListener {
-            selectedStatusFilter = Complaint.STATUS_RESOLVED
-            filterComplaints()
-        }
-    }
-
-    private fun filterComplaints() {
-        val query = binding.etSearch.text?.toString()?.trim() ?: ""
-        val filteredList = MockDataStore.searchAndFilterComplaints(query, selectedStatusFilter)
-
-        adapter.updateList(filteredList)
-
-        if (filteredList.isEmpty()) {
-            binding.layoutEmptyState.visibility = View.VISIBLE
-            binding.rvComplaints.visibility = View.GONE
-        } else {
-            binding.layoutEmptyState.visibility = View.GONE
-            binding.rvComplaints.visibility = View.VISIBLE
-        }
-    }
-
-    private fun showComplaintDetailDialog(complaint: Complaint) {
-        val dialogBuilder = AlertDialog.Builder(this)
-        val view = layoutInflater.inflate(R.layout.dialog_complaint_details, null)
-        dialogBuilder.setView(view)
-        val dialog = dialogBuilder.create()
-
-        val tvDetailId = view.findViewById<TextView>(R.id.tvDetailId)
-        val tvDetailStatus = view.findViewById<TextView>(R.id.tvDetailStatus)
-        val tvDetailTitle = view.findViewById<TextView>(R.id.tvDetailTitle)
-        val tvDetailCategory = view.findViewById<TextView>(R.id.tvDetailCategory)
-        val tvDetailLocation = view.findViewById<TextView>(R.id.tvDetailLocation)
-        val tvDetailDate = view.findViewById<TextView>(R.id.tvDetailDate)
-        val tvDetailDescription = view.findViewById<TextView>(R.id.tvDetailDescription)
-        val cvDetailImage = view.findViewById<CardView>(R.id.cvDetailImage)
-        val ivDetailImage = view.findViewById<ImageView>(R.id.ivDetailImage)
-        val btnClose = view.findViewById<Button>(R.id.btnCloseDetail)
-
-        tvDetailId?.text = complaint.complaintId
-        tvDetailStatus?.text = complaint.status
-        tvDetailTitle?.text = complaint.title
-        tvDetailCategory?.text = complaint.category
-        tvDetailLocation?.text = complaint.location
-        tvDetailDescription?.text = complaint.description
-
-        val formattedDate = android.text.format.DateFormat.format("MMM dd, yyyy", java.util.Date(complaint.createdAt))
-        tvDetailDate?.text = getString(R.string.complaint_title) + ": " + formattedDate
-
-        if (complaint.imageUrl.isNotBlank()) {
-            try {
-                ivDetailImage?.setImageURI(Uri.parse(complaint.imageUrl))
-                cvDetailImage?.visibility = View.VISIBLE
-            } catch (ignored: Exception) {
-                cvDetailImage?.visibility = View.GONE
+            val result = apiRequest(onError = { message ->
+                binding.networkError.text = message
+                binding.networkError.isVisible = true
+            }) {
+                repository.list(requestedPage, binding.etSearch.text?.toString()?.trim(), status)
             }
-        } else {
-            cvDetailImage?.visibility = View.GONE
+            binding.networkProgress.isVisible = false
+            if (result != null) {
+                page = result.page
+                hasNext = result.hasNext
+                adapter.updateList(result.items)
+                binding.rvComplaints.scrollToPosition(0)
+                binding.layoutEmptyState.isVisible = result.items.isEmpty()
+                binding.rvComplaints.isVisible = result.items.isNotEmpty()
+            } else {
+                hasNext = false
+            }
+            binding.pager.update(page, hasNext, loading = false)
         }
-
-        btnClose?.setOnClickListener {
-            dialog.dismiss()
-        }
-
-        dialog.show()
     }
 }

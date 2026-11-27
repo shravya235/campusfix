@@ -40,6 +40,11 @@ google-services.json
 # Keystore files
 *.jks
 *.keystore
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/node_modules/
+
 
 # External native build
 .externalNativeBuild/

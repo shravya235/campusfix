@@ -22,7 +22,11 @@
         <!-- Top Header: ID & Status Badge -->
         <TextView
             android:id="@+id/tvComplaintId"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="middle"
+            android:maxLines="1"
+            app:layout_constraintEnd_toStartOf="@id/tvStatusBadge"
             android:layout_height="wrap_content"
             android:textColor="@color/primaryColor"
             android:textSize="13sp"
@@ -35,16 +39,15 @@
             android:id="@+id/tvCategory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
             android:background="@drawable/bg_status_in_progress"
             android:paddingHorizontal="8dp"
             android:paddingVertical="3dp"
             android:textColor="@color/primaryColor"
             android:textSize="11sp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/tvComplaintId"
-            app:layout_constraintStart_toEndOf="@id/tvComplaintId"
-            app:layout_constraintTop_toTopOf="@id/tvComplaintId"
+            android:layout_marginTop="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvComplaintId"
             tools:text="Projector &amp; Equipment" />
 
         <TextView
@@ -74,8 +77,21 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvComplaintId"
+            app:layout_constraintTop_toBottomOf="@id/tvCategory"
             tools:text="Faulty Projector in Hall 3B" />
+
+        <TextView
+            android:id="@+id/tvDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/textSecondary"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
         <!-- Location Row -->
         <ImageView
@@ -86,7 +102,7 @@
             android:contentDescription="@string/complaint_location"
             android:src="@drawable/ic_location"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvDescription"
             app:tint="@color/textSecondary" />
 
         <TextView
@@ -125,6 +141,7 @@
             android:textSize="12sp"
             app:layout_constraintBottom_toBottomOf="@id/ivDateIcon"
             app:layout_constraintStart_toEndOf="@id/ivDateIcon"
+            app:layout_constraintEnd_toStartOf="@id/tvViewDetails"
             app:layout_constraintTop_toTopOf="@id/ivDateIcon"
             tools:text="Submitted on Oct 24, 2024" />
 

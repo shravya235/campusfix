@@ -34,49 +34,20 @@ Students on campus frequently encounter infrastructure issues — broken furnitu
 
 ## 6. Technology Stack
 
-- **Language:** Kotlin
-- **UI Framework:** Android Views with XML Layouts
-- **Authentication:** Firebase Authentication (Email/Password)
-- **Database:** Cloud Firestore
-- **Image Storage:** Firebase Storage
-- **Image Loading:** Glide
-- **Build System:** Gradle (Kotlin DSL)
-- **Version Control:** Git / GitHub
+- Kotlin, Android Views and XML layouts
+- Retrofit and OkHttp for the Android HTTP client
+- Node.js, Express and Mongoose for the backend
+- MongoDB Atlas for complaint data, accounts, notifications and protected photo attachments
+- JWT authentication and bcrypt password hashing
+- Gradle Kotlin DSL and Git
 
 ## 7. Architecture
 
-The application follows a modular package structure separating concerns:
-
-- **auth/** — Handles user authentication (login, registration).
-- **student/** — All student-facing UI and logic.
-- **admin/** — All admin-facing UI and logic.
-- **models/** — Shared data classes representing domain entities.
-- **repositories/** — Data access layer abstracting Firebase operations.
-- **services/** — Business logic helpers (e.g., image compression, validation).
-- **adapters/** — RecyclerView adapters for list displays.
-- **utils/** — Shared utility functions and constants.
+The Android app separates screens by role and uses shared repositories for data access. The Express backend verifies JWTs, checks each account's role and enforces ownership of student records. Admin status changes and student notifications commit in one MongoDB transaction.
 
 ## 8. Data Models
 
-### User
-- `uid`: String — Firebase Auth UID
-- `name`: String — Full name
-- `email`: String — Email address
-- `role`: String — "student" or "admin"
-- `createdAt`: Timestamp — Account creation date
-
-### Complaint
-- `complaintId`: String — Unique identifier
-- `studentId`: String — UID of the reporting student
-- `studentName`: String — Name of the reporting student
-- `title`: String — Brief title
-- `description`: String — Detailed description
-- `category`: String — One of the defined categories
-- `imageUrl`: String — Firebase Storage URL (optional)
-- `status`: String — "Pending", "In Progress", or "Resolved"
-- `location`: String — Campus location
-- `createdAt`: Timestamp — Submission date
-- `updatedAt`: Timestamp — Last status update
+The existing `CampusFixDB` contains the `users`, `complaints` and `notifications` collections. See the [project README](../README.md#mongodb-collections) for the schemas and API.
 
 ## 9. Status Workflow
 

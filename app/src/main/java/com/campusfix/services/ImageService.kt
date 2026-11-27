@@ -1,61 +1,40 @@
 package com.campusfix.services
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
-import android.widget.ImageView
-import com.bumptech.glide.Glide
-import com.bumptech.glide.load.engine.DiskCacheStrategy
-import com.campusfix.R
-import java.io.File
-import java.io.FileOutputStream
-import java.util.UUID
+import android.util.Base64
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 
-/**
- * Service handling complaint image persistence and loading.
- *
- * Operates locally during development by saving picked images into internal storage
- * instead of uploading to Firebase Storage. Architecture is modular so Firebase Storage
- * upload can be seamlessly integrated in the future without changing the UI layer.
- */
 object ImageService {
+    private const val MAX_EDGE = 1600
+    private const val MAX_BYTES = 2 * 1024 * 1024
 
-    /**
-     * Saves a local copy of a selected image into internal cache storage.
-     * Returns a persistent URI string representing the local file.
-     */
-    fun saveLocalImage(context: Context, sourceUri: Uri): String {
-        return try {
-            val imagesDir = File(context.filesDir, "complaint_images").apply {
-                if (!exists()) mkdirs()
-            }
-            val destinationFile = File(imagesDir, "img_${UUID.randomUUID()}.jpg")
+    /** Downsamples the photo before encoding it for the authenticated submission request. */
+    suspend fun prepareUpload(context: Context, source: Uri): String = withContext(Dispatchers.IO) {
+        val resolver = context.contentResolver
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        resolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+        require(bounds.outWidth > 0 && bounds.outHeight > 0) { "Choose a readable photo." }
 
-            context.contentResolver.openInputStream(sourceUri)?.use { inputStream ->
-                FileOutputStream(destinationFile).use { outputStream ->
-                    inputStream.copyTo(outputStream)
-                }
-            }
-            Uri.fromFile(destinationFile).toString()
-        } catch (e: Exception) {
-            e.printStackTrace()
-            // Fallback to the original URI string
-            sourceUri.toString()
+        val options = BitmapFactory.Options().apply { inSampleSize = 1 }
+        while (maxOf(bounds.outWidth, bounds.outHeight) / options.inSampleSize > MAX_EDGE) {
+            options.inSampleSize *= 2
         }
-    }
-
-    /**
-     * Loads a complaint image into an ImageView using Glide, with fallback placeholder.
-     */
-    fun loadComplaintImage(context: Context, imageUrl: String?, imageView: ImageView) {
-        if (!imageUrl.isNullOrBlank()) {
-            Glide.with(context)
-                .load(Uri.parse(imageUrl))
-                .diskCacheStrategy(DiskCacheStrategy.ALL)
-                .placeholder(R.drawable.ic_upload)
-                .error(R.drawable.ic_upload)
-                .into(imageView)
-        } else {
-            imageView.setImageResource(R.drawable.ic_upload)
+        val bitmap = resolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it, null, options) }
+            ?: throw IllegalArgumentException("Choose a readable photo.")
+        try {
+            ByteArrayOutputStream().use { output ->
+                require(bitmap.compress(Bitmap.CompressFormat.JPEG, 85, output) && output.size() <= MAX_BYTES) {
+                    "Choose a smaller photo."
+                }
+                Base64.encodeToString(output.toByteArray(), Base64.NO_WRAP)
+            }
+        } finally {
+            bitmap.recycle()
         }
     }
 }

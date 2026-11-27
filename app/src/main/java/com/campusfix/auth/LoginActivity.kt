@@ -5,6 +5,10 @@ import android.os.Bundle
 import android.util.Patterns
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.campusfix.utils.apiRequest
+import com.campusfix.utils.applyScreenInsets
+import kotlinx.coroutines.launch
 import com.campusfix.R
 import com.campusfix.admin.dashboard.AdminDashboardActivity
 import com.campusfix.databinding.ActivityLoginBinding
@@ -18,12 +22,18 @@ import com.campusfix.utils.Constants
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
+    private val preferences by lazy { getPreferences(MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyScreenInsets()
 
+        preferences.getString(REMEMBERED_EMAIL, null)?.let { email ->
+            binding.etEmail.setText(email)
+            binding.cbRememberMe.isChecked = true
+        }
         setupListeners()
     }
 
@@ -39,20 +49,7 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.tvForgotPassword.setOnClickListener {
-            val email = binding.etEmail.text?.toString()?.trim() ?: ""
-            if (email.isNotBlank() && Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                Toast.makeText(
-                    this,
-                    "Password reset link sent to $email",
-                    Toast.LENGTH_LONG
-                ).show()
-            } else {
-                Toast.makeText(
-                    this,
-                    "Please enter a valid email address first",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+            Toast.makeText(this, "Contact the campus help desk for password assistance.", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -60,7 +57,7 @@ class LoginActivity : AppCompatActivity() {
         var isValid = true
 
         val email = binding.etEmail.text?.toString()?.trim() ?: ""
-        val password = binding.etPassword.text?.toString()?.trim() ?: ""
+        val password = binding.etPassword.text?.toString().orEmpty()
 
         if (email.isEmpty()) {
             binding.tilEmail.error = "Email address is required"
@@ -86,24 +83,33 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun performLogin() {
-        val email = binding.etEmail.text?.toString()?.trim() ?: ""
-        val isStudent = binding.rbStudent.isChecked
-        val role = if (isStudent) Constants.ROLE_STUDENT else Constants.ROLE_ADMIN
-
-        AuthRepository().login(email, role)
-
-        if (isStudent) {
-            Toast.makeText(this, "Student Login Successful!", Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, StudentDashboardActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
-            finish()
-        } else {
-            Toast.makeText(this, "Admin Login Successful!", Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, AdminDashboardActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
-            finish()
+        val email = binding.etEmail.text?.toString()?.trim().orEmpty()
+        val password = binding.etPassword.text?.toString().orEmpty()
+        val expectedRole = if (binding.rbStudent.isChecked) Constants.ROLE_STUDENT else Constants.ROLE_ADMIN
+        val rememberEmail = binding.cbRememberMe.isChecked
+        binding.btnLogin.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                val user = apiRequest(signedIn = false) {
+                    AuthRepository().login(email, password, expectedRole)
+                } ?: return@launch
+                preferences.edit().putString(REMEMBERED_EMAIL, email.takeIf { rememberEmail }).apply()
+                val destination = if (user.role == Constants.ROLE_ADMIN) {
+                    AdminDashboardActivity::class.java
+                } else {
+                    StudentDashboardActivity::class.java
+                }
+                startActivity(Intent(this@LoginActivity, destination).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                })
+                finish()
+            } finally {
+                binding.btnLogin.isEnabled = true
+            }
         }
+    }
+
+    private companion object {
+        const val REMEMBERED_EMAIL = "remembered_email"
     }
 }

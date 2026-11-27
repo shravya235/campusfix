@@ -1,7 +1,7 @@
 package com.campusfix.models
 
 /**
- * Represents a simulated in-app notification regarding complaint status or campus alerts.
+ * A student's in-app complaint status notification.
  */
 data class NotificationItem(
     val id: String = "",
