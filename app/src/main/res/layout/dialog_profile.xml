@@ -9,23 +9,29 @@
     android:orientation="vertical"
     android:padding="24dp">
 
-    <!-- Profile Avatar Icon -->
-    <ImageView
-        android:id="@+id/ivProfileAvatar"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:background="@drawable/bg_category_icon_circle"
-        android:contentDescription="@string/nav_profile"
-        android:padding="16dp"
-        android:src="@drawable/ic_profile"
-        app:tint="@color/primaryColor" />
+    <!-- Profile Avatar Icon in Elevated Circular Badge -->
+    <FrameLayout
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:background="@drawable/bg_logo_container"
+        android:elevation="4dp"
+        android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/ivProfileAvatar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/nav_profile"
+            android:src="@drawable/ic_profile"
+            app:tint="@color/primaryColor" />
+    </FrameLayout>
 
     <!-- Name -->
     <TextView
         android:id="@+id/tvProfileName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="16dp"
         android:textColor="@color/textPrimary"
         android:textSize="20sp"
         android:textStyle="bold"
@@ -36,12 +42,12 @@
         android:id="@+id/tvProfileRole"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:background="@drawable/bg_status_in_progress"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="4dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_feature_chip"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="5dp"
         android:text="@string/role_student"
-        android:textColor="@color/primaryColor"
+        android:textColor="@color/featureBadgeText"
         android:textSize="12sp"
         android:textStyle="bold" />
 
@@ -65,18 +71,25 @@
         android:textSize="13sp"
         tools:text="Student ID: STU-1001" />
 
-    <!-- Logout / Close Actions -->
+    <!-- Logout Action -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogoutProfile"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_marginTop="24dp"
+        android:letterSpacing="0.01"
         android:text="@string/btn_logout"
+        android:textAllCaps="false"
         android:textColor="@color/errorRed"
-        app:cornerRadius="10dp"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:cornerRadius="14dp"
         app:icon="@drawable/ic_delete"
+        app:iconGravity="textStart"
+        app:iconPadding="8dp"
         app:iconTint="@color/errorRed"
-        app:strokeColor="@color/errorRed" />
+        app:strokeColor="@color/errorRed"
+        app:strokeWidth="1.5dp" />
 
 </LinearLayout>

@@ -22,78 +22,111 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!-- Top Header Banner -->
+            <!-- Top Hero Curve Header Banner -->
             <View
                 android:id="@+id/headerBackground"
                 android:layout_width="match_parent"
-                android:layout_height="170dp"
-                android:background="@drawable/bg_header_gradient"
+                android:layout_height="195dp"
+                android:background="@drawable/bg_hero_curve"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <ImageView
-                android:id="@+id/ivHeaderLogo"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+            <!-- Brand Logo & App Name -->
+            <FrameLayout
+                android:id="@+id/flHeaderLogo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="16dp"
-                android:contentDescription="@string/app_name"
-                android:src="@drawable/campus_fix_logo"
+                android:background="@drawable/bg_logo_container"
+                android:elevation="4dp"
+                android:padding="6dp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent">
 
-            <TextView
-                android:id="@+id/tvAppBrand"
-                android:layout_width="wrap_content"
+                <ImageView
+                    android:id="@+id/ivHeaderLogo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/campus_fix_logo" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/llBrandInfo"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/app_name"
-                android:textColor="@color/white"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@id/ivHeaderLogo"
-                app:layout_constraintStart_toEndOf="@id/ivHeaderLogo"
-                app:layout_constraintTop_toTopOf="@id/ivHeaderLogo" />
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="8dp"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="@id/flHeaderLogo"
+                app:layout_constraintEnd_toStartOf="@id/flNotificationContainer"
+                app:layout_constraintStart_toEndOf="@id/flHeaderLogo"
+                app:layout_constraintTop_toTopOf="@id/flHeaderLogo">
 
-            <!-- Profile & Notification Action Icons -->
+                <TextView
+                    android:id="@+id/tvAppBrand"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/institute_name"
+                    android:textColor="#DCE7F6"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Action Icons: Notifications & Profile -->
+            <FrameLayout
+                android:id="@+id/flNotificationContainer"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="8dp"
+                app:layout_constraintBottom_toBottomOf="@id/llBrandInfo"
+                app:layout_constraintEnd_toStartOf="@id/btnProfile"
+                app:layout_constraintTop_toTopOf="@id/llBrandInfo">
+
+                <ImageButton
+                    android:id="@+id/btnNotification"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_pill_badge"
+                    android:contentDescription="@string/notifications_title"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_notifications"
+                    app:tint="@color/white" />
+
+                <View
+                    android:id="@+id/notificationDot"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/bg_unread_notification"
+                    android:visibility="gone" />
+            </FrameLayout>
+
             <ImageButton
                 android:id="@+id/btnProfile"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:layout_marginEnd="16dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/bg_pill_badge"
                 android:contentDescription="@string/nav_profile"
+                android:padding="8dp"
                 android:src="@drawable/ic_profile"
-                app:layout_constraintBottom_toBottomOf="@id/tvAppBrand"
+                app:layout_constraintBottom_toBottomOf="@id/llBrandInfo"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/tvAppBrand"
+                app:layout_constraintTop_toTopOf="@id/llBrandInfo"
                 app:tint="@color/white" />
-
-            <ImageButton
-                android:id="@+id/btnNotification"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginEnd="8dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/notifications_title"
-                android:src="@drawable/ic_notifications"
-                app:layout_constraintBottom_toBottomOf="@id/tvAppBrand"
-                app:layout_constraintEnd_toStartOf="@id/btnProfile"
-                app:layout_constraintTop_toTopOf="@id/tvAppBrand"
-                app:tint="@color/white" />
-
-            <View
-                android:id="@+id/notificationDot"
-                android:layout_width="8dp"
-                android:layout_height="8dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/bg_unread_notification"
-                android:importantForAccessibility="no"
-                android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="@id/btnNotification"
-                app:layout_constraintTop_toTopOf="@id/btnNotification" />
 
             <!-- Student Welcome Message -->
             <TextView
@@ -103,16 +136,17 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="16dp"
                 android:text="@string/dashboard_welcome"
-                android:textColor="#E3F2FD"
-                android:textSize="14sp"
+                android:textColor="#DCE7F6"
+                android:textSize="13sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvAppBrand" />
+                app:layout_constraintTop_toBottomOf="@id/flHeaderLogo" />
 
             <TextView
                 android:id="@+id/tvStudentName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
+                android:layout_marginTop="2dp"
                 android:textColor="@color/white"
                 android:textSize="22sp"
                 android:textStyle="bold"
@@ -120,26 +154,27 @@
                 app:layout_constraintTop_toBottomOf="@id/tvWelcomeSub"
                 tools:text="Alex Smith" />
 
-            <!-- Quick Overview Section -->
+            <!-- Quick Overview Section Title -->
             <TextView
                 android:id="@+id/tvOverviewTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="20dp"
                 android:text="@string/dashboard_quick_overview"
                 android:textColor="@color/textPrimary"
-                android:textSize="16sp"
+                android:textSize="17sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/headerBackground" />
 
+            <!-- Overview Stat Cards -->
             <LinearLayout
                 android:id="@+id/layoutOverviewCards"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:layout_marginEnd="16dp"
                 android:baselineAligned="false"
                 android:orientation="horizontal"
@@ -151,8 +186,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="4dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
 
@@ -168,7 +204,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/primaryColor"
-                            android:textSize="22sp"
+                            android:textSize="24sp"
                             android:textStyle="bold"
                             tools:text="4" />
 
@@ -189,9 +225,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="4dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/statusPendingBg"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp"
+                    app:strokeColor="#FDE68A"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -206,7 +243,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/statusPending"
-                            android:textSize="22sp"
+                            android:textSize="24sp"
                             android:textStyle="bold"
                             tools:text="2" />
 
@@ -216,8 +253,9 @@
                             android:layout_marginTop="2dp"
                             android:gravity="center"
                             android:text="@string/dashboard_pending_complaints"
-                            android:textColor="@color/textSecondary"
-                            android:textSize="11sp" />
+                            android:textColor="@color/statusPending"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -227,9 +265,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="4dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/statusInProgressBg"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp"
+                    app:strokeColor="#BFDBFE"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -244,9 +283,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/statusInProgress"
-                            android:textSize="22sp"
+                            android:textSize="24sp"
                             android:textStyle="bold"
-                            tools:text="2" />
+                            tools:text="1" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -254,8 +293,9 @@
                             android:layout_marginTop="2dp"
                             android:gravity="center"
                             android:text="@string/complaint_status_in_progress"
-                            android:textColor="@color/textSecondary"
-                            android:textSize="11sp" />
+                            android:textColor="@color/statusInProgress"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -265,9 +305,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/statusResolvedBg"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp"
+                    app:strokeColor="#BBF7D0"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -282,7 +323,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/statusResolved"
-                            android:textSize="22sp"
+                            android:textSize="24sp"
                             android:textStyle="bold"
                             tools:text="1" />
 
@@ -292,23 +333,27 @@
                             android:layout_marginTop="2dp"
                             android:gravity="center"
                             android:text="@string/dashboard_resolved_complaints"
-                            android:textColor="@color/textSecondary"
-                            android:textSize="11sp" />
+                            android:textColor="@color/statusResolved"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
 
-            <!-- Prominent "Report an Issue" Card -->
+            <!-- Prominent "Report an Issue" CTA Banner Card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardReportIssue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="18dp"
                 android:layout_marginEnd="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
                 app:cardBackgroundColor="@color/primaryColor"
-                app:cardCornerRadius="14dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
                 app:layout_constraintTop_toBottomOf="@id/layoutOverviewCards">
 
@@ -317,61 +362,83 @@
                     android:layout_height="wrap_content"
                     android:padding="18dp">
 
-                    <ImageView
-                        android:id="@+id/ivReportIcon"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:contentDescription="@string/dashboard_report_issue"
-                        android:src="@drawable/ic_add"
+                    <FrameLayout
+                        android:id="@+id/flReportIcon"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        android:background="@drawable/bg_pill_badge"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/white" />
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <ImageView
+                            android:id="@+id/ivReportIcon"
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/dashboard_report_issue"
+                            android:src="@drawable/ic_add"
+                            app:tint="@color/white" />
+                    </FrameLayout>
 
                     <TextView
                         android:id="@+id/tvReportTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="8dp"
                         android:text="@string/dashboard_report_issue"
                         android:textColor="@color/white"
-                        android:textSize="18sp"
+                        android:textSize="17sp"
                         android:textStyle="bold"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@id/ivReportIcon"
+                        app:layout_constraintEnd_toStartOf="@id/ivChevron"
+                        app:layout_constraintStart_toEndOf="@id/flReportIcon"
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
                         android:id="@+id/tvReportSub"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginTop="3dp"
+                        android:layout_marginEnd="8dp"
                         android:text="@string/dashboard_report_subtitle"
                         android:textColor="#E3F2FD"
-                        android:textSize="13sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@id/ivReportIcon"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toStartOf="@id/ivChevron"
+                        app:layout_constraintStart_toEndOf="@id/flReportIcon"
                         app:layout_constraintTop_toBottomOf="@id/tvReportTitle" />
+
+                    <ImageView
+                        android:id="@+id/ivChevron"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/white" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Complaint Categories Grid -->
+            <!-- Complaint Categories Grid Title -->
             <TextView
                 android:id="@+id/tvCategoriesTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="22dp"
                 android:text="@string/dashboard_categories"
                 android:textColor="@color/textPrimary"
-                android:textSize="16sp"
+                android:textSize="17sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/cardReportIssue" />
 
+            <!-- Categories Grid -->
             <GridLayout
                 android:id="@+id/gridCategories"
                 android:layout_width="match_parent"
@@ -391,7 +458,11 @@
                     android:layout_rowWeight="1"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -403,11 +474,18 @@
                         android:orientation="vertical"
                         android:padding="8dp">
 
-                        <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:contentDescription="@string/category_electrical"
-                            android:src="@drawable/ic_electrical" />
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_category_icon_circle">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@string/category_electrical"
+                                android:src="@drawable/ic_electrical" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -429,7 +507,11 @@
                     android:layout_rowWeight="1"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -441,11 +523,18 @@
                         android:orientation="vertical"
                         android:padding="8dp">
 
-                        <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:contentDescription="@string/category_water"
-                            android:src="@drawable/ic_plumbing" />
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_category_icon_circle">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@string/category_water"
+                                android:src="@drawable/ic_plumbing" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -467,7 +556,11 @@
                     android:layout_rowWeight="1"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -479,11 +572,18 @@
                         android:orientation="vertical"
                         android:padding="8dp">
 
-                        <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:contentDescription="@string/category_furniture"
-                            android:src="@drawable/ic_furniture" />
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_category_icon_circle">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@string/category_furniture"
+                                android:src="@drawable/ic_furniture" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -505,7 +605,11 @@
                     android:layout_rowWeight="1"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -517,11 +621,18 @@
                         android:orientation="vertical"
                         android:padding="8dp">
 
-                        <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:contentDescription="@string/category_projector"
-                            android:src="@drawable/ic_projector" />
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_category_icon_circle">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@string/category_projector"
+                                android:src="@drawable/ic_projector" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -529,44 +640,6 @@
                             android:layout_marginTop="6dp"
                             android:gravity="center"
                             android:text="@string/category_projector"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Washroom -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardCatWashroom"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_rowWeight="1"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    app:strokeColor="@color/divider"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="8dp">
-
-                        <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:contentDescription="@string/category_washroom"
-                            android:src="@drawable/ic_washroom" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:gravity="center"
-                            android:text="@string/category_washroom"
                             android:textColor="@color/textPrimary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -581,7 +654,11 @@
                     android:layout_rowWeight="1"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
@@ -593,11 +670,18 @@
                         android:orientation="vertical"
                         android:padding="8dp">
 
-                        <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:contentDescription="@string/category_other"
-                            android:src="@drawable/ic_other" />
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_category_icon_circle">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@string/category_other"
+                                android:src="@drawable/ic_other" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -613,16 +697,16 @@
 
             </GridLayout>
 
-            <!-- Recent Complaints Section -->
+            <!-- Recent Complaints Section Header -->
             <TextView
                 android:id="@+id/tvRecentTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="22dp"
                 android:text="@string/dashboard_recent_complaints"
                 android:textColor="@color/textPrimary"
-                android:textSize="16sp"
+                android:textSize="17sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/gridCategories" />
@@ -632,10 +716,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="20dp"
-                android:padding="4dp"
+                android:background="@drawable/bg_feature_chip"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="5dp"
                 android:text="@string/dashboard_view_all"
-                android:textColor="@color/primaryColor"
-                android:textSize="14sp"
+                android:textColor="@color/featureBadgeText"
+                android:textSize="12sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="@id/tvRecentTitle"
                 app:layout_constraintEnd_toEndOf="parent"

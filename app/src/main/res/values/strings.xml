@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Campus Fix</string>
+    <string name="institute_name">NMAM Institute of Technology</string>
 
     <!-- General Navigation & Branding -->
     <string name="welcome_message">Welcome to Campus Fix</string>
@@ -22,7 +23,7 @@
     <string name="hint_student_id">Student ID (e.g. NNM23CB053)</string>
     <string name="label_select_role">Select Role</string>
     <string name="role_student">Student</string>
-    <string name="role_admin">Administrator</string>
+    <string name="role_admin">Admin</string>
     <string name="remember_me">Remember email</string>
     <string name="forgot_password">Forgot Password?</string>
     <string name="no_account">Don\'t have an account? Register</string>
@@ -34,7 +35,8 @@
     <string name="complaint_title">Complaint Title</string>
     <string name="complaint_description">Detailed Description</string>
     <string name="complaint_category">Category</string>
-    <string name="complaint_location">Campus Building / Location</string>
+    <string name="complaint_location">Campus Block</string>
+    <string name="complaint_floor_number">Floor Number (e.g. 2nd Floor)</string>
     <string name="complaint_room">Room Number / Specific Spot</string>
     <string name="complaint_status_pending">Pending</string>
     <string name="complaint_status_in_progress">In Progress</string>
@@ -45,7 +47,6 @@
     <string name="category_projector">Projector &amp; Equipment</string>
     <string name="category_electrical">Electrical</string>
     <string name="category_water">Plumbing / Leakage</string>
-    <string name="category_washroom">Washroom</string>
     <string name="category_other">Other Maintenance</string>
 
     <!-- Dashboard -->
@@ -123,4 +124,15 @@
         <item quantity="one">Notifications, %d unread</item>
         <item quantity="other">Notifications, %d unread</item>
     </plurals>
+
+    <!-- Landing Page Modern UI Strings -->
+    <string name="landing_student_login">Student Sign In</string>
+    <string name="landing_student_register">Create New Student Account</string>
+    <string name="landing_admin_portal">Administrator Sign In</string>
+    <string name="landing_admin_desc">Maintenance staff &amp; facility admins</string>
+    <string name="landing_or">OR</string>
+    <string name="landing_quick_desc">Streamlined facility reporting &amp; resolution for classrooms, labs, electrical, and campus amenities.</string>
+    <string name="landing_feature_1">⚡ Quick Report</string>
+    <string name="landing_feature_2">📍 Live Tracking</string>
+    <string name="landing_footer_text">NMAMIT Campus Fix</string>
 </resources>

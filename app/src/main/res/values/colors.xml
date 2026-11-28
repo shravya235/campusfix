@@ -34,4 +34,13 @@
     <color name="cardBackground">#FFFFFF</color>
     <color name="divider">#E2E8F0</color>
     <color name="errorRed">#DC2626</color>
+
+    <!-- Landing page & modern UI additions -->
+    <color name="heroGradientStart">#0D47A1</color>
+    <color name="heroGradientEnd">#1976D2</color>
+    <color name="adminCardBg">#F8FAFC</color>
+    <color name="adminCardStroke">#CBD5E1</color>
+    <color name="adminPrimary">#1E293B</color>
+    <color name="featureBadgeBg">#EFF6FF</color>
+    <color name="featureBadgeText">#1D4ED8</color>
 </resources>

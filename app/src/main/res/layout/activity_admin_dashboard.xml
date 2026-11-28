@@ -1,39 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/backgroundLight"
     android:orientation="vertical">
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+
+    <!-- Top Admin Hero Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@color/white"
-        app:title="@string/admin_dashboard_title" />
-    <LinearLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="8dp">
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/manage"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_hero_curve"
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <FrameLayout
+            android:id="@+id/flAdminBadge"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_logo_container"
+            android:elevation="4dp"
+            android:padding="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_admin_shield"
+                app:tint="@color/primaryColor" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/llAdminTitles"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/manage_complaints" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/refresh_dashboard"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/refresh" />
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@id/flAdminBadge"
+            app:layout_constraintEnd_toStartOf="@id/admin_logout"
+            app:layout_constraintStart_toEndOf="@id/flAdminBadge"
+            app:layout_constraintTop_toTopOf="@id/flAdminBadge">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/admin_dashboard_title"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/landing_admin_desc"
+                android:textColor="#DCE7F6"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Logout Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/admin_logout"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/btn_logout"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:cornerRadius="20dp"
+            app:layout_constraintBottom_toBottomOf="@id/flAdminBadge"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/flAdminBadge"
+            app:strokeColor="#80FFFFFF"
+            app:strokeWidth="1dp" />
+
+        <!-- Quick Action Bar -->
+        <LinearLayout
+            android:id="@+id/llAdminActions"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/btn_logout" />
-    </LinearLayout>
+            android:layout_marginTop="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/flAdminBadge">
+
+            <!-- Manage Complaints Primary CTA -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/manage"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/white"
+                android:elevation="2dp"
+                android:letterSpacing="0.01"
+                android:text="@string/manage_complaints"
+                android:textAllCaps="false"
+                android:textColor="@color/primaryColor"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_search"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                app:iconTint="@color/primaryColor" />
+
+            <!-- Refresh Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/refresh_dashboard"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:letterSpacing="0.01"
+                android:text="@string/refresh"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="12dp"
+                app:strokeColor="#80FFFFFF"
+                app:strokeWidth="1dp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Progress & Feedback Messages -->
     <ProgressBar
         android:id="@+id/progress"
         android:layout_width="32dp"
@@ -44,163 +145,239 @@
 
     <TextView
         android:id="@+id/message"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:accessibilityLiveRegion="polite"
-        android:padding="12dp"
+        android:gravity="center"
+        android:padding="10dp"
         android:textColor="@color/textSecondary"
+        android:textSize="13sp"
         android:visibility="gone" />
 
+    <!-- Main Scrollable Dashboard Content -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
         <LinearLayout
-            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:padding="16dp">
 
+            <!-- Section Title: Overview -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/dashboard_quick_overview"
+                android:textColor="@color/textPrimary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <!-- Row 1: Total & Pending -->
             <LinearLayout
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:baselineAligned="false">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- Total Complaints -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="2dp"
                     app:strokeColor="@color/divider"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp">
+                        android:padding="16dp">
 
                         <TextView
                             android:id="@+id/total"
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:text="@string/count_unavailable"
                             android:textColor="@color/primaryColor"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            tools:text="12" />
 
                         <TextView
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
                             android:text="@string/dashboard_total_complaints"
-                            android:textColor="@color/textSecondary" />
+                            android:textColor="@color/textSecondary"
+                            android:textSize="12sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
+
+                <!-- Pending Complaints -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
-                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/statusPendingBg"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="#FDE68A"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp">
+                        android:padding="16dp">
 
                         <TextView
                             android:id="@+id/pending"
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:text="@string/count_unavailable"
                             android:textColor="@color/statusPending"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            tools:text="4" />
 
                         <TextView
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
                             android:text="@string/complaint_status_pending"
-                            android:textColor="@color/textSecondary" />
+                            android:textColor="@color/statusPending"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
+
+            <!-- Row 2: In Progress & Resolved -->
             <LinearLayout
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:baselineAligned="false">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- In Progress Complaints -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
-                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/statusInProgressBg"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="#BFDBFE"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp">
+                        android:padding="16dp">
 
                         <TextView
                             android:id="@+id/in_progress"
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:text="@string/count_unavailable"
                             android:textColor="@color/statusInProgress"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            tools:text="3" />
 
                         <TextView
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
                             android:text="@string/complaint_status_in_progress"
-                            android:textColor="@color/textSecondary" />
+                            android:textColor="@color/statusInProgress"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
+
+                <!-- Resolved Complaints -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
-                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/statusResolvedBg"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="#BBF7D0"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp">
+                        android:padding="16dp">
 
                         <TextView
                             android:id="@+id/resolved"
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:text="@string/count_unavailable"
                             android:textColor="@color/statusResolved"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            tools:text="5" />
 
                         <TextView
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
                             android:text="@string/complaint_status_resolved"
-                            android:textColor="@color/textSecondary" />
+                            android:textColor="@color/statusResolved"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
+            <!-- Section Title: Recent Complaints -->
             <TextView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:padding="12dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"
                 android:text="@string/dashboard_recent_complaints"
                 android:textColor="@color/textPrimary"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/empty_recent"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:padding="12dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_modern"
+                android:gravity="center"
+                android:padding="20dp"
                 android:text="@string/no_complaints_found"
+                android:textColor="@color/textSecondary"
+                android:textSize="14sp"
                 android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recent"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false" />
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
 </LinearLayout>
