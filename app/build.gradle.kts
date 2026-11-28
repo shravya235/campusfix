@@ -6,7 +6,7 @@ plugins {
 }
 
 val configuredApiUrl = providers.gradleProperty("campusFixApiUrl").orNull
-val debugApiUrl = configuredApiUrl ?: "http://10.0.2.2:5000/"
+val debugApiUrl = configuredApiUrl ?: "http://localhost:5000/"
 val releaseApiUrl = providers.gradleProperty("campusFixReleaseApiUrl").orNull
     ?: configuredApiUrl?.takeIf { it.startsWith("https://") }
     ?: "https://campusfix.invalid/"
