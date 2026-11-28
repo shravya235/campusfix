@@ -69,21 +69,18 @@ class SubmitComplaintActivity : AppCompatActivity() {
         )
         binding.actvCategory.setAdapter(categoryAdapter)
 
-        // Building / Location adapter
-        val buildings = listOf(
-            "Academic Block A",
-            "Academic Block B",
-            "Science & Technology Building",
-            "Central Library",
-            "Student Union Center",
-            "Main Administration",
-            "Sports Complex",
-            "Hostel Complex"
+        // Campus Block adapter
+        val campusBlocks = listOf(
+            "APJ block",
+            "C V Raman block",
+            "Atal block",
+            "Ramanujan block",
+            "SMV Block"
         )
         val buildingAdapter = ArrayAdapter(
             this,
             android.R.layout.simple_dropdown_item_1line,
-            buildings
+            campusBlocks
         )
         binding.actvBuilding.setAdapter(buildingAdapter)
     }
@@ -187,8 +184,15 @@ class SubmitComplaintActivity : AppCompatActivity() {
         val title = binding.etTitle.text?.toString()?.trim() ?: ""
         val category = binding.actvCategory.text?.toString()?.trim() ?: ""
         val building = binding.actvBuilding.text?.toString()?.trim() ?: ""
+        val floorNumber = binding.etFloorNumber.text?.toString()?.trim() ?: ""
         val roomNumber = binding.etRoomNumber.text?.toString()?.trim() ?: ""
         val description = binding.etDescription.text?.toString()?.trim() ?: ""
+
+        val location = buildString {
+            append(building)
+            if (floorNumber.isNotBlank()) append(", $floorNumber")
+            if (roomNumber.isNotBlank()) append(" — Room $roomNumber")
+        }
 
         val imageUri = selectedImageUri
         binding.btnSubmitComplaint.isEnabled = false
@@ -197,7 +201,7 @@ class SubmitComplaintActivity : AppCompatActivity() {
                 apiRequest {
                     val photo = imageUri?.let { ImageService.prepareUpload(this@SubmitComplaintActivity, it) }
                     ComplaintRepository().submit(
-                        ComplaintRequest(title, description, category, "$building — Room $roomNumber", photo)
+                        ComplaintRequest(title, description, category, location, photo)
                     )
                 } ?: return@launch
 

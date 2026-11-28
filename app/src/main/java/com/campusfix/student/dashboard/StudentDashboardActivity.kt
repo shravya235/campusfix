@@ -133,10 +133,6 @@ class StudentDashboardActivity : AppCompatActivity() {
             openSubmitWithCategory("Faulty Projector")
         }
 
-        binding.cardCatWashroom.setOnClickListener {
-            openSubmitWithCategory("Washroom Maintenance")
-        }
-
         binding.cardCatOther.setOnClickListener {
             openSubmitWithCategory("Other")
         }
