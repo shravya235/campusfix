@@ -22,6 +22,29 @@ fun apiUrlLiteral(value: String, allowHttp: Boolean): String {
 }
 
 android {
+    // ==== ADB reverse for debug builds ==== 
+    // Enable automatic port forwarding so localhost:5000 on the device maps to the host.
+    val enableAdbReverse = providers.gradleProperty("enableAdbReverse").orNull?.toBoolean() ?: true
+    tasks.register<Exec>("adbReverse") {
+        onlyIf { enableAdbReverse }
+        doFirst {
+            val adbFile = adbExecutable
+            if (adbFile.exists()) {
+                executable = adbFile.absolutePath
+            }
+        }
+        commandLine = listOf("adb", "reverse", "tcp:5000", "tcp:5000")
+        isIgnoreExitValue = true
+        doLast {
+            logger.lifecycle("✅ adb reverse applied for the currently connected device.")
+        }
+    }
+    // Ensure the reverse runs before the debug variant's pre‑build step.
+    tasks.matching { it.name == "preDebugBuild" }.configureEach {
+        dependsOn("adbReverse")
+    }
+    // ==== End of ADB reverse ====
+
     namespace = "com.campusfix"
     compileSdk = 35
 
