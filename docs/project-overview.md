@@ -29,7 +29,6 @@ Students on campus frequently encounter infrastructure issues — broken furnitu
 - Faulty Projectors
 - Electrical Problems
 - Water Leakage
-- Washroom Maintenance
 - Other
 
 ## 6. Technology Stack
