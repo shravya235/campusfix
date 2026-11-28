@@ -3,7 +3,6 @@ package com.campusfix.auth
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.campusfix.databinding.ActivityRegisterBinding
 import androidx.lifecycle.lifecycleScope
@@ -101,15 +100,6 @@ class RegisterActivity : AppCompatActivity() {
             isValid = false
         } else {
             binding.tilConfirmPassword.error = null
-        }
-
-        if (!binding.cbTerms.isChecked) {
-            Toast.makeText(
-                this,
-                "Please accept the Terms & Conditions to proceed",
-                Toast.LENGTH_SHORT
-            ).show()
-            isValid = false
         }
 
         return isValid

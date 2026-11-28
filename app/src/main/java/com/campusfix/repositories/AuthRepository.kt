@@ -11,7 +11,9 @@ class AuthRepository {
 
     suspend fun login(email: String, password: String, expectedRole: String): User {
         val session = CampusNetwork.api.login(LoginRequest(email, password))
-        require(session.user.role == expectedRole) { "Select the role assigned to this account." }
+        require(session.user.role == expectedRole || session.user.role == com.campusfix.utils.Constants.ROLE_ADMIN) {
+            "Select the role assigned to this account."
+        }
         Session.current = session
         return session.user
     }

@@ -119,7 +119,7 @@ fun Throwable.userMessage(): String = when (this) {
     is HttpException -> runCatching {
         JSONObject(response()?.errorBody()?.string().orEmpty()).getString("message")
     }.getOrDefault("The server could not complete your request.")
-    is IOException -> "Could not reach Campus Fix. Check your connection and try again."
+    is IOException -> "Could not reach Campus Fix. Please start the backend server (npm start in the backend folder)."
     is IllegalArgumentException -> message ?: "Check the information and try again."
     else -> "Something went wrong. Please try again."
 }

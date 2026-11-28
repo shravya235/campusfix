@@ -19,7 +19,6 @@ object Constants {
         "Faulty Projector",
         "Electrical Problem",
         "Water Leakage",
-        "Washroom Maintenance",
         "Other"
     )
 

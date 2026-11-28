@@ -3,18 +3,17 @@ package com.campusfix.auth
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
-import com.campusfix.utils.apiRequest
-import com.campusfix.utils.applyScreenInsets
-import kotlinx.coroutines.launch
-import com.campusfix.R
 import com.campusfix.admin.dashboard.AdminDashboardActivity
 import com.campusfix.databinding.ActivityLoginBinding
 import com.campusfix.repositories.AuthRepository
 import com.campusfix.student.dashboard.StudentDashboardActivity
 import com.campusfix.utils.Constants
+import com.campusfix.utils.apiRequest
+import com.campusfix.utils.applyScreenInsets
+import kotlinx.coroutines.launch
 
 /**
  * Login screen for students and administrators.
@@ -30,14 +29,35 @@ class LoginActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.root.applyScreenInsets()
 
+        // Handle role pre-selection when opened from Landing page
+        val initialRole = intent.getStringExtra(EXTRA_ROLE)
+        if (initialRole == Constants.ROLE_ADMIN) {
+            binding.rbAdmin.isChecked = true
+        } else if (initialRole == Constants.ROLE_STUDENT) {
+            binding.rbStudent.isChecked = true
+        }
+
         preferences.getString(REMEMBERED_EMAIL, null)?.let { email ->
             binding.etEmail.setText(email)
             binding.cbRememberMe.isChecked = true
+            if (isAdminEmail(email)) {
+                binding.rbAdmin.isChecked = true
+            }
         }
+
         setupListeners()
     }
 
     private fun setupListeners() {
+        // Auto-select Admin role when typing admin email (such as admincampusfix@gmail.com)
+        binding.etEmail.doAfterTextChanged { text ->
+            val email = text?.toString()?.trim().orEmpty()
+            if (isAdminEmail(email) && !binding.rbAdmin.isChecked) {
+                binding.rbAdmin.isChecked = true
+                binding.tilEmail.error = null
+            }
+        }
+
         binding.btnLogin.setOnClickListener {
             if (validateForm()) {
                 performLogin()
@@ -47,10 +67,11 @@ class LoginActivity : AppCompatActivity() {
         binding.tvRegisterLink.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
+    }
 
-        binding.tvForgotPassword.setOnClickListener {
-            Toast.makeText(this, "Contact the campus help desk for password assistance.", Toast.LENGTH_LONG).show()
-        }
+    private fun isAdminEmail(email: String): Boolean {
+        return email.equals("admincampusfix@gmail.com", ignoreCase = true) ||
+            (email.startsWith("admin", ignoreCase = true) && email.contains("@") && !email.endsWith("@nmamit.in", ignoreCase = true))
     }
 
     private fun validateForm(): Boolean {
@@ -65,6 +86,10 @@ class LoginActivity : AppCompatActivity() {
         } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             binding.tilEmail.error = "Enter a valid email address"
             isValid = false
+        } else if (isAdminEmail(email)) {
+            // Recognized admin account: ensure Admin radio is selected and clear student domain error
+            binding.rbAdmin.isChecked = true
+            binding.tilEmail.error = null
         } else if (binding.rbStudent.isChecked && !email.endsWith("@nmamit.in", ignoreCase = true)) {
             binding.tilEmail.error = "Student email must end with @nmamit.in"
             isValid = false
@@ -85,6 +110,11 @@ class LoginActivity : AppCompatActivity() {
     private fun performLogin() {
         val email = binding.etEmail.text?.toString()?.trim().orEmpty()
         val password = binding.etPassword.text?.toString().orEmpty()
+
+        if (isAdminEmail(email)) {
+            binding.rbAdmin.isChecked = true
+        }
+
         val expectedRole = if (binding.rbStudent.isChecked) Constants.ROLE_STUDENT else Constants.ROLE_ADMIN
         val rememberEmail = binding.cbRememberMe.isChecked
         binding.btnLogin.isEnabled = false
@@ -109,7 +139,8 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private companion object {
-        const val REMEMBERED_EMAIL = "remembered_email"
+    companion object {
+        const val EXTRA_ROLE = "extra_role"
+        private const val REMEMBERED_EMAIL = "remembered_email"
     }
 }
