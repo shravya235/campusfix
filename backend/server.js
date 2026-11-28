@@ -2,6 +2,7 @@ const path = require('node:path');
 require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
 
 const express = require('express');
+const cors = require('cors');
 const mongoose = require('mongoose');
 const { connectDatabase } = require('./config/database');
 const { ensureIndexes } = require('./models');
@@ -16,6 +17,7 @@ function createApp(secret) {
     throw new Error('JWT_SECRET must contain at least 32 bytes');
   }
   const app = express();
+  app.use(cors());
   app.disable('x-powered-by');
   app.use((_req, res, next) => {
     res.set({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
@@ -53,12 +55,50 @@ function createApp(secret) {
   return app;
 }
 
+async function ensureAdminFromEnv() {
+  const adminEmail = (process.env.ADMIN_EMAIL || process.env.admin_email || '').trim().toLowerCase();
+  const adminPass = process.env.ADMIN_PASS || process.env.admin_pass || '';
+  if (!adminEmail || !adminPass) return;
+
+  const bcrypt = require('bcryptjs');
+  const { User } = require('./models');
+  const { BCRYPT_COST } = require('./routes/auth');
+
+  let admin = await User.findOne({ email: adminEmail }).select('+passwordHash');
+  if (!admin) {
+    const passwordHash = await bcrypt.hash(adminPass, BCRYPT_COST);
+    await User.create({
+      email: adminEmail,
+      name: 'Campus Administrator',
+      role: 'admin',
+      passwordHash,
+    });
+    console.log(`Admin account (${adminEmail}) created from .env.`);
+  } else {
+    let changed = false;
+    if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      changed = true;
+    }
+    const matches = await bcrypt.compare(adminPass, admin.passwordHash || '');
+    if (!matches) {
+      admin.passwordHash = await bcrypt.hash(adminPass, BCRYPT_COST);
+      changed = true;
+    }
+    if (changed) {
+      await admin.save();
+      console.log(`Admin account (${adminEmail}) synced with .env credentials.`);
+    }
+  }
+}
+
 async function start() {
   const app = createApp(process.env.JWT_SECRET);
   const port = Number(process.env.PORT || 5000);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT');
   await connectDatabase(process.env.MONGO_URI);
   await ensureIndexes();
+  await ensureAdminFromEnv();
   const host = process.env.HOST || '127.0.0.1';
   const server = app.listen(port, host, () => console.log(`Campus Fix API listening on ${host}:${port}`));
   server.on('error', async error => {

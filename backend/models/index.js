@@ -3,7 +3,7 @@ const { Schema, model } = require('mongoose');
 const STATUSES = ['Pending', 'In Progress', 'Resolved'];
 const CATEGORIES = [
   'Broken Classroom Furniture', 'Faulty Projector', 'Electrical Problem',
-  'Water Leakage', 'Washroom Maintenance', 'Other',
+  'Water Leakage', 'Other',
 ];
 const userSchema = new Schema({
   name: { type: String, required: true, trim: true, maxlength: 100 },

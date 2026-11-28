@@ -70,6 +70,38 @@ function authRoutes(secret) {
     if (!validEmail(email) || !validPassword(password, 1)) {
       return res.status(400).json({ message: 'Enter a valid email address and password.' });
     }
+
+    const envAdminEmail = (process.env.ADMIN_EMAIL || process.env.admin_email || '').trim().toLowerCase();
+    const envAdminPass = process.env.ADMIN_PASS || process.env.admin_pass || '';
+
+    if (envAdminEmail && email === envAdminEmail && envAdminPass && password === envAdminPass) {
+      let admin = await User.findOne({ email }).select('+passwordHash');
+      if (!admin) {
+        const passwordHash = await bcrypt.hash(password, BCRYPT_COST);
+        admin = await User.create({
+          email,
+          name: 'Campus Administrator',
+          role: 'admin',
+          passwordHash,
+        });
+      } else {
+        let changed = false;
+        if (admin.role !== 'admin') {
+          admin.role = 'admin';
+          changed = true;
+        }
+        const matches = await bcrypt.compare(password, admin.passwordHash || '');
+        if (!matches) {
+          admin.passwordHash = await bcrypt.hash(password, BCRYPT_COST);
+          changed = true;
+        }
+        if (changed) {
+          await admin.save();
+        }
+      }
+      return res.json(authResponse(admin, secret));
+    }
+
     const user = await User.findOne({ email }).select('+passwordHash');
     const hash = user?.passwordHash ?? await (dummyHash ??= bcrypt.hash('unused-campusfix-login', BCRYPT_COST));
     if (!(await bcrypt.compare(password, hash)) || !user) {
